@@ -9,7 +9,11 @@ ou chamada de API, e chave fora do formato fechado nem chega à lista.
 Configuração só por ambiente (nunca versionada):
 - ``JIRA_PROJETOS_PERMITIDOS=SUP,DEV,OPS``
 - ``CONFLUENCE_ESPACOS_PERMITIDOS=DOCS,ENG``
-Sem ambiente, vale o modo demo com projetos/espaços fictícios rotulados.
+Sem ambiente, vale o modo demo com projetos/espaços fictícios rotulados —
+mas só sem credencial Atlassian real. Com base URL/token reais e sem
+allowlist explícita, o servidor não sobe e as tools de busca recusam
+(fail-closed, ESP-05 em 18/12/2026): a allowlist demo nunca vale sobre
+projetos reais com os mesmos nomes.
 """
 
 from __future__ import annotations
@@ -30,12 +34,29 @@ class AllowlistError(ValueError):
     """Intenção fora da allowlist ou chave fora do formato fechado."""
 
 
+# Presença de qualquer um destes indica intenção de API real (não demo):
+# base/token configurados nunca combinam com allowlist fictícia.
+_ENV_CREDENCIAL_REAL = ("JIRA_BASE_URL", "CONFLUENCE_BASE_URL", "JIRA_API_TOKEN")
+
+
+def credencial_real_configurada() -> bool:
+    return any(os.environ.get(nome, "").strip() for nome in _ENV_CREDENCIAL_REAL)
+
+
 def _ler_env(nome: str, padrao: tuple[str, ...]) -> tuple[str, ...]:
     bruto = os.environ.get(nome, "").strip()
     if not bruto:
+        if credencial_real_configurada():
+            raise AllowlistError(
+                f"credencial Atlassian real configurada sem {nome} explícita: "
+                "a allowlist demo não vale com credencial real (fail-closed); "
+                f"defina {nome} com os projetos/espaços permitidos"
+            )
         return padrao
     chaves = tuple(parte.strip().upper() for parte in bruto.split(",") if parte.strip())
-    return chaves or padrao
+    if not chaves:
+        raise AllowlistError(f"{nome} definida mas vazia: allowlist explícita não pode ser vazia")
+    return chaves
 
 
 def projetos_permitidos() -> tuple[str, ...]:
@@ -47,8 +68,23 @@ def espacos_permitidos() -> tuple[str, ...]:
 
 
 def modo_demo() -> bool:
-    """Demo quando nenhuma allowlist real foi configurada por ambiente."""
-    return not os.environ.get("JIRA_PROJETOS_PERMITIDOS") and not os.environ.get("CONFLUENCE_ESPACOS_PERMITIDOS")
+    """Demo só sem credencial real e sem allowlist configurada."""
+    return (
+        not credencial_real_configurada()
+        and not os.environ.get("JIRA_PROJETOS_PERMITIDOS")
+        and not os.environ.get("CONFLUENCE_ESPACOS_PERMITIDOS")
+    )
+
+
+def validar_configuracao() -> None:
+    """Trava de subida: credencial real exige as duas allowlists explícitas.
+
+    Levanta ``AllowlistError`` antes de servir qualquer transporte; as
+    tools também recusam pela mesma regra (defesa em profundidade).
+    """
+    if credencial_real_configurada():
+        projetos_permitidos()
+        espacos_permitidos()
 
 
 def normalizar_chave(chave: object, tipo: str) -> str:

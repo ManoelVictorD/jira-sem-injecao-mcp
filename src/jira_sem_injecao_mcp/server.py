@@ -9,9 +9,11 @@ Nenhuma tool aceita JQL/CQL pronta, comando ou URL para acessar.
 from __future__ import annotations
 
 from mcp.server.mcpserver import MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
 from pydantic import ValidationError
 
 from . import tools as t
+from .allowlist import validar_configuracao
 from .validation import IntencaoCql, IntencaoJql
 
 INSTRUCTIONS = (
@@ -191,14 +193,29 @@ def consulta_auditoria(limite: int = 20) -> str:
 
 HOSTS_LOOPBACK = ("127.0.0.1", "localhost", "::1")
 
+# Proteção anti DNS-rebinding DECLARADA (ESP-05, 18/12/2026): sem passar
+# transport_security, o SDK desliga a validação de Host/Origin "por
+# compatibilidade" — padrão implícito não é proteção. Só Host/Origin de
+# loopback entram; site qualquer via rebinding recebe 421/403 antes de
+# qualquer tool. Processo local continua sendo a fronteira de confiança
+# (como no stdio): expor além do loopback exige proxy com autenticação.
+SEGURANCA_TRANSPORTE_HTTP = TransportSecuritySettings(
+    enable_dns_rebinding_protection=True,
+    allowed_hosts=["127.0.0.1:*", "localhost:*", "[::1]:*"],
+    allowed_origins=["http://127.0.0.1:*", "http://localhost:*", "http://[::1]:*"],
+)
+
 
 def run(transport: str = "stdio", host: str = "127.0.0.1", port: int = 8000) -> None:
+    # Fail-closed: credencial Atlassian real sem allowlist explícita não
+    # sobe em nenhum transporte (allowlist demo só sem credencial).
+    validar_configuracao()
     # Fail-closed anti-rebinding/exposição: HTTP/SSE só em loopback.
     if transport != "stdio" and host not in HOSTS_LOOPBACK:
         raise ValueError("transporte HTTP/SSE só escuta em localhost; exposição exige proxy com autenticação")
     if transport == "stdio":
         mcp.run(transport="stdio")
     elif transport == "sse":
-        mcp.run(transport="sse", host=host, port=port)
+        mcp.run(transport="sse", host=host, port=port, transport_security=SEGURANCA_TRANSPORTE_HTTP)
     else:
-        mcp.run(transport="streamable-http", host=host, port=port)
+        mcp.run(transport="streamable-http", host=host, port=port, transport_security=SEGURANCA_TRANSPORTE_HTTP)

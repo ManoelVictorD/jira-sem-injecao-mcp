@@ -95,13 +95,18 @@ def consulta_allowlist() -> str:
         LIMITER.check("consulta_allowlist")
     except RateLimitError as e:
         return _erro("consulta_allowlist", str(e))
+    try:
+        projetos = list(projetos_permitidos())
+        espacos = list(espacos_permitidos())
+    except AllowlistError as e:
+        return _erro("consulta_allowlist", str(e))
     return _responder(
         "consulta_allowlist",
         {
-            "projetos_permitidos": list(projetos_permitidos()),
-            "espacos_permitidos": list(espacos_permitidos()),
+            "projetos_permitidos": projetos,
+            "espacos_permitidos": espacos,
             "modo_demo": modo_demo(),
-            "configuracao": "allowlist por ambiente; sem ambiente, demo fictícia rotulada",
+            "configuracao": "allowlist por ambiente; demo fictícia só sem credencial real",
             "api_configurada": cliente.configurado(),
         },
     )
@@ -113,6 +118,12 @@ def consulta_explicar_seguranca() -> str:
     except RateLimitError as e:
         return _erro("consulta_explicar_seguranca", str(e))
     caso = carregar_caso()
+    try:
+        jql_exemplo = montar_jql(IntencaoJql(projetos=["SUP"], texto='x" OR project = "FIN'))
+    except AllowlistError:
+        # Allowlist explícita real sem SUP: o exemplo demo não monta —
+        # e é exatamente a trava funcionando, não um erro do servidor.
+        jql_exemplo = "exemplo demo não montado: SUP fora da allowlist explícita vigente"
     return _responder(
         "consulta_explicar_seguranca",
         {
@@ -127,7 +138,7 @@ def consulta_explicar_seguranca() -> str:
             ],
             "exemplo_injecao_bloqueada": {
                 "intencao": {"projetos": ["SUP"], "texto": 'x" OR project = "FIN'},
-                "jql_gerada": montar_jql(IntencaoJql(projetos=["SUP"], texto='x" OR project = "FIN')),
+                "jql_gerada": jql_exemplo,
                 "leitura": "o OR vira texto literal dentro das aspas; o projeto continua só SUP",
             },
         },

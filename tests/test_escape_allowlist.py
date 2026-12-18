@@ -116,3 +116,45 @@ def test_propriedade_string_nunca_fecha_por_dentro(texto):
         else:
             assert miolo[i] != '"'
             i += 1
+
+
+def _credencial_real(monkeypatch):
+    monkeypatch.setenv("JIRA_BASE_URL", "https://empresa.atlassian.net")
+    monkeypatch.setenv("JIRA_EMAIL", "a@b.com")
+    monkeypatch.setenv("JIRA_API_TOKEN", "token-fake")
+
+
+def test_credencial_real_sem_allowlist_explicita_falha_fechado(monkeypatch):
+    # ESP-05 (18/12/2026): allowlist demo (SUP,DEV,OPS) não pode valer
+    # com credencial Atlassian real — operador que esquece a allowlist
+    # exporia projetos reais com esses nomes achando que está em demo.
+    _credencial_real(monkeypatch)
+    monkeypatch.delenv("JIRA_PROJETOS_PERMITIDOS", raising=False)
+    monkeypatch.delenv("CONFLUENCE_ESPACOS_PERMITIDOS", raising=False)
+    with pytest.raises(AllowlistError, match="JIRA_PROJETOS_PERMITIDOS"):
+        conferir_projetos(["SUP"])
+    with pytest.raises(AllowlistError, match="CONFLUENCE_ESPACOS_PERMITIDOS"):
+        conferir_espacos(["DOCS"])
+
+
+def test_credencial_real_com_allowlist_explicita_funciona(monkeypatch):
+    _credencial_real(monkeypatch)
+    monkeypatch.setenv("JIRA_PROJETOS_PERMITIDOS", "SUP")
+    monkeypatch.setenv("CONFLUENCE_ESPACOS_PERMITIDOS", "DOCS")
+    assert conferir_projetos(["SUP"]) == ["SUP"]
+    assert conferir_espacos(["DOCS"]) == ["DOCS"]
+
+
+def test_demo_sem_credencial_continua_valendo(monkeypatch):
+    for nome in ("JIRA_BASE_URL", "CONFLUENCE_BASE_URL", "JIRA_EMAIL", "JIRA_API_TOKEN"):
+        monkeypatch.delenv(nome, raising=False)
+    monkeypatch.delenv("JIRA_PROJETOS_PERMITIDOS", raising=False)
+    monkeypatch.delenv("CONFLUENCE_ESPACOS_PERMITIDOS", raising=False)
+    assert conferir_projetos(["SUP", "DEV", "OPS"]) == ["SUP", "DEV", "OPS"]
+    assert conferir_espacos(["DOCS", "ENG"]) == ["DOCS", "ENG"]
+
+
+def test_allowlist_explicita_vazia_rejeitada(monkeypatch):
+    monkeypatch.setenv("JIRA_PROJETOS_PERMITIDOS", " , ,")
+    with pytest.raises(AllowlistError, match="vazia"):
+        conferir_projetos(["SUP"])

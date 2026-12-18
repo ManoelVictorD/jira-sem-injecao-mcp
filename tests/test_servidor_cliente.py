@@ -95,3 +95,38 @@ def test_caso_invalido_detectado():
 def test_intencao_limites_extremos():
     assert IntencaoJql(projetos=["SUP"], limite=100).limite == 100
     assert IntencaoCql(espacos=["DOCS"]).tipos == ["page"]
+
+
+def test_credencial_real_sem_allowlist_nao_sobe_nem_busca(monkeypatch, capsys):
+    # Fail-closed na subida (main/run) e nas tools de busca (defesa em
+    # profundidade), sem exceção crua para o cliente MCP.
+    monkeypatch.setenv("JIRA_BASE_URL", "https://empresa.atlassian.net")
+    monkeypatch.setenv("JIRA_EMAIL", "a@b.com")
+    monkeypatch.setenv("JIRA_API_TOKEN", "token-fake")
+    assert main([]) == 2
+    assert "JIRA_PROJETOS_PERMITIDOS" in capsys.readouterr().err
+    with pytest.raises(ValueError, match="JIRA_PROJETOS_PERMITIDOS"):
+        server.run(transport="stdio")
+    dados = json.loads(tools.jira_buscar(IntencaoJql(projetos=["SUP"])).split("\n", 1)[1])
+    assert "JIRA_PROJETOS_PERMITIDOS" in dados["erro"]
+    dados = json.loads(tools.consulta_allowlist().split("\n", 1)[1])
+    assert "JIRA_PROJETOS_PERMITIDOS" in dados["erro"]
+
+
+def test_transporte_http_declara_protecao_anti_rebinding():
+    # ESP-05 (18/12/2026): Origin/Host permitidos declarados no código,
+    # sem depender do padrão implícito do SDK (que desliga a proteção
+    # quando transport_security não é passado).
+    seguranca = server.SEGURANCA_TRANSPORTE_HTTP
+    assert seguranca.enable_dns_rebinding_protection is True
+    assert "127.0.0.1:*" in seguranca.allowed_hosts
+    assert "localhost:*" in seguranca.allowed_hosts
+    assert "http://127.0.0.1:*" in seguranca.allowed_origins
+    assert "http://localhost:*" in seguranca.allowed_origins
+    assert not any("*" == origem or origem.startswith("https://") for origem in seguranca.allowed_origins)
+
+
+def test_explicacao_com_allowlist_real_sem_sup(monkeypatch):
+    monkeypatch.setenv("JIRA_PROJETOS_PERMITIDOS", "FIN")
+    dados = json.loads(tools.consulta_explicar_seguranca().split("\n", 1)[1])
+    assert "não montado" in dados["exemplo_injecao_bloqueada"]["jql_gerada"]

@@ -71,11 +71,11 @@ Configuração do agente (exemplo MCP):
 }
 ```
 
-Variáveis: `JIRA_PROJETOS_PERMITIDOS`, `CONFLUENCE_ESPACOS_PERMITIDOS`, `JIRA_BASE_URL` (https, sem credencial na URL), `CONFLUENCE_BASE_URL` (opcional), `JIRA_EMAIL`, `JIRA_API_TOKEN` e `CONSULTA_AUDITORIA_ARQUIVO` (opcional, append 0600 sem seguir symlink). Sem allowlist por ambiente, valem os projetos/espaços fictícios da demo (`SUP, DEV, OPS` / `DOCS, ENG`), sempre rotulados como demo.
+Variáveis: `JIRA_PROJETOS_PERMITIDOS`, `CONFLUENCE_ESPACOS_PERMITIDOS`, `JIRA_BASE_URL` (https, sem credencial na URL), `CONFLUENCE_BASE_URL` (opcional), `JIRA_EMAIL`, `JIRA_API_TOKEN` e `CONSULTA_AUDITORIA_ARQUIVO` (opcional, append 0600 sem seguir symlink). Sem credencial Atlassian, valem os projetos/espaços fictícios da demo (`SUP, DEV, OPS` / `DOCS, ENG`), sempre rotulados como demo. **Com base URL/token reais, as duas allowlists explícitas são obrigatórias**: sem `JIRA_PROJETOS_PERMITIDOS`/`CONFLUENCE_ESPACOS_PERMITIDOS` o servidor não sobe e as tools de busca recusam (fail-closed) — a allowlist demo nunca vale sobre projetos reais.
 
 ## Segurança e qualidade
 
-Validação por tool (M1), rate limit (M2), teto de resposta (M3), saída marcada como dado contra prompt injection (M4 — resumo de ticket é texto de terceiros), HTTP/SSE só em localhost, dependências pinadas e auditadas, Actions por SHA com lockfile, CodeQL/Semgrep/Trivy/Gitleaks/TruffleHog/Scorecard/ZAP no CI. Modelo de ameaças em `THREAT-MODEL.md`; matriz de testes em `docs/MATRIZ-TESTES.md`.
+Validação por tool (M1), rate limit (M2), teto de resposta (M3), saída marcada como dado contra prompt injection (M4 — resumo de ticket é texto de terceiros), HTTP/SSE só em localhost com validação declarada de Host/Origin anti DNS-rebinding (site estranho recebe 403/421 antes de qualquer tool), dependências pinadas e auditadas, Actions por SHA com lockfile, CodeQL/Semgrep/Trivy/Gitleaks/TruffleHog/Scorecard/ZAP no CI. Modelo de ameaças em `THREAT-MODEL.md`; matriz de testes em `docs/MATRIZ-TESTES.md`.
 
 Canário de detecção (A49): https://2qaoeynapm5bts7wy86sygzcg.canarytokens.com/ — plantado em 18/12/2026; se esta URL for acessada, o mantenedor é alertado. Não acesse.
 

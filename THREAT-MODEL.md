@@ -14,7 +14,8 @@ O ativo é o **perímetro de leitura** do Jira/Confluence: o agente só pode ler
 | Credencial vazada (log, auditoria, resposta, repo) | Só por ambiente; auditoria com hash, sem texto livre/segredo; URL com credencial rejeitada; Gitleaks + TruffleHog + secret scanning | `cliente.py`, `auditoria.py`, CI |
 | Prompt injection via resumo de ticket/título de página | Saída marcada como dado (M4), linhas com cara de ordem citadas | `sanitize.py`, testes adversariais |
 | Agente em rajada / resposta gigante | Rate limit por tool (M2, 120/min), limite de itens 1–100, teto de resposta e de leitura da API (1 MB) | `rate_limit.py`, `tools.py`, `cliente.py` |
-| Exposição de rede do servidor MCP | HTTP/SSE só em loopback, fail-closed; stdio é o padrão | `server.py`, `__main__.py`, E2E |
+| Exposição de rede do servidor MCP / DNS rebinding | HTTP/SSE só em loopback, fail-closed; Host/Origin de loopback declarados em código (`transport_security` explícito — o padrão do SDK desliga a validação); Origin estranha 403, Host estranho 421; stdio é o padrão | `server.py`, `__main__.py`, E2E com Origin/Host estranhos |
+| Allowlist demo valendo com credencial real (operador esquece a allowlist e expõe projeto real `SUP`/`DEV`/`OPS`) | Credencial real (base URL/token) sem allowlist explícita = servidor não sobe e tools de busca recusam; demo só sem credencial | `allowlist.py`, `__main__.py`, testes de fail-closed |
 | SSRF pela base URL | Base só por ambiente do operador (nunca da tool), https obrigatório, sem userinfo; tool não aceita URL | `cliente.py` |
 | TOCTOU no arquivo de auditoria | `O_APPEND|O_CREAT|O_NOFOLLOW`, permissão 0600 na criação | `auditoria.py`, teste de permissão |
 | XSS na demo / clique em link forjado | CSP `default-src 'self'`, `base-uri 'none'`, texto só por `textContent`, zero `innerHTML` (teste trava) | `docs/`, `test_elevacao.py`, axe |

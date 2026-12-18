@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import socket
@@ -83,6 +84,24 @@ async def test_e2e_streamable_http():
                 time.sleep(0.2)
         else:
             pytest.fail("servidor streamable-http não subiu")
+        # Anti DNS-rebinding declarado (ESP-05): Origin estranha -> 403 e
+        # Host estranho -> 421, antes de qualquer tool responder.
+        corpo = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
+        for cabecalhos, esperado in (
+            ({"Origin": "https://site-malicioso.example"}, 403),
+            ({"Host": "site-malicioso.example"}, 421),
+        ):
+            conexao = http.client.HTTPConnection("127.0.0.1", porta, timeout=5)
+            conexao.request(
+                "POST",
+                "/mcp",
+                body=corpo,
+                headers={"Content-Type": "application/json", "Accept": "application/json", **cabecalhos},
+            )
+            resposta = conexao.getresponse()
+            resposta.read()
+            conexao.close()
+            assert resposta.status == esperado, cabecalhos
         async with streamable_http_client(f"http://127.0.0.1:{porta}/mcp") as (leitura, escrita):
             async with ClientSession(leitura, escrita) as sessao:
                 await sessao.initialize()

@@ -1,5 +1,18 @@
 # Changelog — jira-sem-injecao-mcp
 
+## Correções — 2026-12-18 (fechamento ESP-05 Back-end/API)
+
+- **Allowlist demo não vale mais com credencial real**: com `JIRA_BASE_URL`/
+  `CONFLUENCE_BASE_URL`/`JIRA_API_TOKEN` configurados e sem
+  `JIRA_PROJETOS_PERMITIDOS`/`CONFLUENCE_ESPACOS_PERMITIDOS` explícitas, o
+  servidor não sobe (qualquer transporte) e as tools de busca recusam —
+  fail-closed com erro claro. Demo fictícia só sem credencial.
+- **Transporte HTTP com proteção anti DNS-rebinding declarada**:
+  `transport_security` explícito (Host/Origin só de loopback) em SSE e
+  Streamable HTTP, sem depender do padrão implícito do SDK, que desliga a
+  validação quando nada é passado. Origin estranha recebe 403 e Host
+  estranho 421 antes de qualquer tool (teste E2E).
+
 ## 1.0.0 — 2026-12-18
 
 - Nascimento no lote GitHub 18/12/2026 (Servidores MCP, painel row 3819, aprovado pelo Manoel em 16/12/2026 às 18:33).

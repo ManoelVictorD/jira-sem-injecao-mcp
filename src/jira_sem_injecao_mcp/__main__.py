@@ -37,6 +37,13 @@ def main(argv: list[str] | None = None) -> int:
     if not 1 <= args.port <= 65535:
         print("ERRO: porta fora da faixa 1–65535.", file=sys.stderr)
         return 2
+    from .allowlist import AllowlistError, validar_configuracao
+
+    try:
+        validar_configuracao()
+    except AllowlistError as e:
+        print(f"ERRO: {e}", file=sys.stderr)
+        return 2
     from .server import run
 
     run(transport=args.transport, host=args.host, port=args.port)
