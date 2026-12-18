@@ -1,23 +1,24 @@
 <!DOCTYPE html>
-<html lang="pt-BR" lang="pt-BR" lang="pt-BR">
+<html lang="pt-BR" lang="pt-BR" lang="pt-BR" lang="pt-BR" lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>jira-sem-injecao-mcp — O funil que não deixa a consulta vazar</title>
 <meta name="description" content="Servidor MCP que monta JQL/CQL ele mesmo, com escape por contexto e allowlist em código. CVE-2026-152976 (mcp-atlassian, 15/12/2026): injeção contornava allowlists de projetos e espaços. Teste a intenção virando consulta segura.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://github.com https://sua-empresa.atlassian.net; style-src 'self' 'unsafe-inline' https://github.com https://sua-empresa.atlassian.net; script-src 'self' https://github.com https://sua-empresa.atlassian.net; font-src 'self' data: https://github.com https://sua-empresa.atlassian.net; connect-src 'self' https://github.com https://sua-empresa.atlassian.net; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://github.com https://sua-empresa.atlassian.net; style-src 'self' https://github.com https://sua-empresa.atlassian.net; script-src 'self' https://github.com https://sua-empresa.atlassian.net; font-src 'self' data: https://github.com https://sua-empresa.atlassian.net; connect-src 'self' https://github.com https://sua-empresa.atlassian.net https://github.com https://sua-empresa.atlassian.net; base-uri 'self'; form-action 'self'">
 <link rel="stylesheet" href="styles.css">
 <script src="frame-buster.js"></script>
+<link rel="stylesheet" href="a11y-elevacao.css">
+<meta property="og:title" content="jira-sem-injecao-mcp — Consulta Jira/Confluence que não vaza por injeção">
+<meta property="og:description" content="jira-sem-injecao-mcp — Consulta Jira/Confluence que não vaza por injeção">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <style data-elevacao-a11y>
 :focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
 .skip-link:focus{left:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
-<meta property="og:title" content="jira-sem-injecao-mcp — Consulta Jira/Confluence que não vaza por injeção">
-<meta property="og:description" content="jira-sem-injecao-mcp — Consulta Jira/Confluence que não vaza por injeção">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
 </head>
 <body>
 <header class="topo">
