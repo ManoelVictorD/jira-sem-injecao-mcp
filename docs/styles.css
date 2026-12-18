@@ -19,8 +19,8 @@
   --bloqueio-texto: #8c1d1d;
   --raio: 14px;
   --sombra: 0 10px 30px rgba(23, 23, 61, 0.14);
-  --fonte: "Segoe UI", system-ui, -apple-system, sans-serif;
-  --fonte-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fonte: "DejaVu Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte-mono: "DejaVu Sans Mono", ui-monospace, Consolas, monospace;
 }
 * { box-sizing: border-box; }
 html { scrollbar-width: thin; }
@@ -47,7 +47,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 10px; }
 .numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0; }
 .numeros div { background: var(--superficie); border: 1px solid var(--borda); border-top: 4px solid var(--ciano-400); border-radius: var(--raio); padding: 12px; }
 .numeros dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--texto-suave); }
-.numeros dd { margin: 4px 0 0; font-size: 1.15rem; font-weight: 800; color: var(--indigo-800); overflow-wrap: anywhere; }
+.numeros dd { margin: 4px 0 0; font-size: 1.02rem; white-space: nowrap; font-weight: 800; color: var(--indigo-800); overflow-wrap: anywhere; }
 .funil-card { background: var(--indigo-800); color: #fff; border-radius: var(--raio); padding: 22px; box-shadow: var(--sombra); clip-path: polygon(0 0, 100% 0, 100% 92%, 78% 100%, 0 100%); }
 .funil-card h3 { margin: 0 0 14px; color: var(--ciano-gelo); }
 .gargalos { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 14px; }

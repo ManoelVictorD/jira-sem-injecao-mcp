@@ -19,7 +19,7 @@ teste, job de CI ou leitura ao vivo); o resto é **GAP** nomeado ou
 | E2E/UI | ✅ | demo com console-check + interação (válida/ataque/bloqueio) nos 3 viewports |
 | Acessibilidade | ✅ | axe-core real (`scripts/axe-check.mjs`, 0 critical/serious) + foco visível |
 | Visual/regressão | ✅ | baselines 1440×900/768×1024/390×844 versionadas e olhadas, diff no CI |
-| Performance | ✅ | budget de bytes da demo (19.702 medidos, teto 22.657) + rate limit testado |
+| Performance | ✅ | budget de bytes da demo (19.741 medidos, teto 22.702) + rate limit testado |
 | Carga | GAP nomeado | sem teste de carga dedicado (servidor local, sem SLO público) |
 | Estresse | GAP nomeado | rajada coberta no rate limit; sem estresse além dele |
 | Soak | GAP nomeado | sem soak de longa duração |
