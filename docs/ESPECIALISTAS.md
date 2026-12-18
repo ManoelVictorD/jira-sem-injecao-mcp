@@ -1,0 +1,34 @@
+# Especialistas por disciplina — jira-sem-injecao-mcp (A110/F93)
+
+Camada adicional aos 9 auditores AUD-01–09 e à auditoria
+mecânica/quíntupla: nenhum substitui o outro, ambos crescem, nada
+diminui. Nascimento em 18/12/2026; evidência local: 72 testes verdes,
+coverage 88,16%, mutação 5/5, axe/console/visual/perf verdes.
+Departamento sem superfície é N/A justificado, nunca pulado.
+
+| ID | Departamento | Veredito | Referência → decisão → evidência |
+|---|---|---|---|
+| ESP-01 | Produto/requisitos | PASSA | dor CVE-2026-152976 → intenção estruturada, nunca consulta pronta |
+| ESP-02 | Arquitetura de software | PASSA | MCP stdio/SSE/streamable-http loopback fail-closed, módulos por fronteira |
+| ESP-03 | UX/UI/design system | PASSA | funil índigo/ciano gelo, tokens versionados, ataques prontos na demo |
+| ESP-04 | Front-end | PASSA | demo `textContent`-only, CSP fechada, console zero |
+| ESP-05 | Back-end/API | PASSA | allowlist antes de montar, escape por contexto, rate limit, tetos |
+| ESP-06 | Dados/BI | PASSA | base do caso com fonte/data/validade, sincronia demo/pacote no CI |
+| ESP-07 | Mobile | N/A | sem app mobile/loja; responsivo web em ESP-03/16 |
+| ESP-08 | Desktop | N/A | sem app desktop empacotado |
+| ESP-09 | IoT/embarcado | N/A | sem firmware/hardware |
+| ESP-10 | Cloud/DevOps/SRE | PASSA | Pages + CI completo, custo zero, uptime/ZAP/Scorecard |
+| ESP-11 | Segurança ofensiva | PASSA | injeção OR/aspas/comentário/curinga/unicode atacados em teste + fuzz |
+| ESP-12 | Segurança defensiva/AppSec | PASSA | loopback, pip-audit/Trivy/SBOM, canário A49 plantado |
+| ESP-13 | Privacidade/LGPD/governança IA | PASSA | auditoria sem segredo/texto livre; saída marcada como dado |
+| ESP-14 | QA/testes todas camadas | PASSA | matriz completa, E2E MCP, propriedade, mutação break 100% |
+| ESP-15 | Performance | PASSA | budget de bytes medido + limite de itens/resposta |
+| ESP-16 | Acessibilidade | PASSA | axe 0 violações + gate visual 3 viewports |
+| ESP-17 | Código limpo/higiene | PASSA | ruff + mypy + bandit executados no CI |
+| ESP-18 | Documentação/DX | PASSA | README com esquema/exemplo, arquitetura, design, matriz, auditoria |
+| ESP-19 | Release/supply chain | PASSA | deps pinadas, package-data, SBOM, Actions por SHA + lock |
+| ESP-20 | Observabilidade/incidente | PASSA | auditoria por consulta com hash; INCIDENT-RESPONSE próprio |
+| ESP-21 | Dados/ML/IA | PASSA | superfície de agentes: anti-injection na entrada e na saída; sem modelo próprio |
+
+Canário A49: presente em README.md e THREAT-MODEL.md, conferido por
+leitura de arquivo; URL nunca acessada.

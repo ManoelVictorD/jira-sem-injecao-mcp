@@ -1,0 +1,5 @@
+Contact: mailto:victorduarterabelo@gmail.com
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://manoelvictord.github.io/jira-sem-injecao-mcp/.well-known/security.txt
+Policy: https://github.com/ManoelVictorD/jira-sem-injecao-mcp/blob/main/SECURITY.md

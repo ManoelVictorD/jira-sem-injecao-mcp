@@ -1,0 +1,3 @@
+# Base do caso no sdist e no wheel (package-data).
+include data/caso.json data/caso.meta.json
+recursive-include src/jira_sem_injecao_mcp/data *.json

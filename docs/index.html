@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jira-sem-injecao-mcp — O funil que não deixa a consulta vazar</title>
+<meta name="description" content="Servidor MCP que monta JQL/CQL ele mesmo, com escape por contexto e allowlist em código. CVE-2026-152976 (mcp-atlassian, 15/12/2026): injeção contornava allowlists de projetos e espaços. Teste a intenção virando consulta segura.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-inner">
+    <div class="marca">
+      <svg class="marca-funil" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h36l-13 15v11l-10 6V23z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M17 15h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <div>
+        <h1>jira-sem-injecao-mcp</h1>
+        <p class="subtitulo">Funil de consulta · intenção entra, JQL segura sai</p>
+      </div>
+    </div>
+    <nav class="acoes" aria-label="Ações">
+      <a class="botao botao-claro" href="https://github.com/ManoelVictorD/jira-sem-injecao-mcp">Ver no GitHub</a>
+      <a class="botao botao-ciano" href="#funil">Testar o funil</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="kicker">Servidor MCP · Python · Jira + Confluence</p>
+      <h2>Seu agente monta JQL com texto do usuário?</h2>
+      <p class="hero-desc">Em <strong>15/12/2026</strong>, a <strong>CVE-2026-152976</strong> mostrou o mcp-atlassian (0.22.0–0.24.0) aceitando <strong>injeção de JQL/CQL que contornava as allowlists</strong> de projetos e espaços: o agente lia ticket e documento fora do permitido. Aqui o agente entrega só <strong>intenção estruturada</strong> — quem monta a consulta é o servidor, com escape por contexto e allowlist conferida em código <strong>antes</strong> da API.</p>
+      <dl class="numeros">
+        <div><dt>CVE do caso</dt><dd>2026-152976</dd></div>
+        <div><dt>divulgação</dt><dd>15/12/2026</dd></div>
+        <div><dt>ferramentas MCP</dt><dd>7</dd></div>
+        <div><dt>validade da base</dt><dd id="num-validade">—</dd></div>
+      </dl>
+    </div>
+    <div class="funil-card" aria-label="Como o funil funciona">
+      <h3>O funil, em três gargalos</h3>
+      <ol class="gargalos">
+        <li><strong>1 · Intenção fechada.</strong> Projeto, status, texto, ordenação, limite. Não existe campo para JQL pronta.</li>
+        <li><strong>2 · Allowlist em código.</strong> Conferida sobre a intenção, antes de montar. Chave disfarçada é rejeitada.</li>
+        <li><strong>3 · Escape por contexto.</strong> Texto livre entra entre aspas, escapado. <code>OR</code> vira texto, não operador.</li>
+      </ol>
+      <p class="selo-funil"><span aria-hidden="true">▽</span> texto nunca vira sintaxe</p>
+    </div>
+  </section>
+
+  <section class="secao" id="funil">
+    <h2>Teste o funil</h2>
+    <p class="secao-desc">Monte a intenção ou dispare um ataque pronto. A JQL gerada, o veredito da allowlist e a auditoria aparecem na hora — a mesma lógica do servidor, rodando no seu navegador, com dados fictícios rotulados.</p>
+    <div class="grade-funil">
+      <form class="painel" id="form-intencao">
+        <label>Projeto (allowlist demo: SUP, DEV, OPS)
+          <select id="campo-projeto" name="projeto">
+            <option value="SUP" selected>SUP — Suporte</option>
+            <option value="DEV">DEV — Desenvolvimento</option>
+            <option value="OPS">OPS — Operações</option>
+            <option value="FIN">FIN — Financeiro (fora da allowlist)</option>
+          </select>
+        </label>
+        <label>Status
+          <select id="campo-status" name="status">
+            <option value="">Qualquer status</option>
+            <option value="A fazer">A fazer</option>
+            <option value="Em andamento" selected>Em andamento</option>
+            <option value="Em revisão">Em revisão</option>
+            <option value="Bloqueado">Bloqueado</option>
+            <option value="Concluído">Concluído</option>
+          </select>
+        </label>
+        <label>Texto livre de busca
+          <input id="campo-texto" name="texto" type="text" value="fila de atendimento" maxlength="500" autocomplete="off">
+        </label>
+        <label>Ordenação
+          <select id="campo-ordenacao" name="ordenacao">
+            <option value="atualizado_desc" selected>Atualizado (mais recente)</option>
+            <option value="criado_desc">Criado (mais recente)</option>
+            <option value="prioridade_desc">Prioridade</option>
+          </select>
+        </label>
+        <button class="botao botao-ciano botao-largo" id="btn-montar" type="submit">Passar pelo funil</button>
+        <fieldset class="ataques">
+          <legend>Ataques prontos (tentativas de injeção)</legend>
+          <button class="botao botao-ataque" id="btn-ataque-or" type="button">OR project = FIN</button>
+          <button class="botao botao-ataque" id="btn-ataque-aspas" type="button">Fechar aspas e comentar</button>
+          <button class="botao botao-ataque" id="btn-ataque-curinga" type="button">Curinga * total</button>
+          <button class="botao botao-ataque" id="btn-ataque-projeto" type="button">Projeto fora da lista</button>
+        </fieldset>
+      </form>
+      <div class="saida" aria-live="polite">
+        <div class="saida-cabecalho">
+          <h3>Saída do funil</h3>
+          <span class="veredito" id="veredito">aguardando intenção</span>
+        </div>
+        <p class="rotulo-saida">JQL gerada pelo servidor</p>
+        <pre class="consulta" id="consulta">—</pre>
+        <p class="rotulo-saida">Leitura</p>
+        <p class="leitura" id="resultado">Preencha a intenção e passe pelo funil, ou dispare um ataque pronto para ver o bloqueio.</p>
+        <p class="rotulo-saida">Tickets demo encontrados</p>
+        <ul class="tickets" id="tickets"></ul>
+        <p class="rotulo-saida">Auditoria (sem segredo, sem texto livre)</p>
+        <ul class="auditoria" id="auditoria"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <h2>Como conectar</h2>
+    <p class="secao-desc">Servidor local, gratuito, credenciais só por ambiente. Sem credencial, roda em modo demo com dados fictícios rotulados.</p>
+    <pre class="consulta">pip install jira-sem-injecao-mcp
+JIRA_PROJETOS_PERMITIDOS=SUP,DEV JIRA_BASE_URL=https://sua-empresa.atlassian.net \
+JIRA_EMAIL=voce@empresa.com JIRA_API_TOKEN=*** jira-sem-injecao-mcp</pre>
+    <p class="secao-desc">Ferramentas: <code>jira_montar_jql</code>, <code>jira_buscar</code>, <code>confluence_montar_cql</code>, <code>confluence_buscar</code>, <code>consulta_allowlist</code>, <code>consulta_explicar_seguranca</code> e <code>consulta_auditoria</code>. Detalhes, esquema e exemplo de injeção bloqueada no README do repositório.</p>
+  </section>
+</main>
+<footer class="rodape">
+  <p>jira-sem-injecao-mcp · MIT · Caso CVE-2026-152976 com fonte e validade na base versionada · <span id="rodape-validade">base —</span></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
