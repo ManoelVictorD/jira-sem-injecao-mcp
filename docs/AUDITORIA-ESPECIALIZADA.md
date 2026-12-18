@@ -4,7 +4,7 @@ Nascimento em 18/12/2026 (lote GitHub 18/12, row 3819). Evidência
 conferida localmente antes do push e re-verificada no CI do HEAD
 publicado: 72 testes, coverage 88,16% (ratchet 88), mutação 5/5,
 axe 0 critical/serious, regressão visual 0,0000% local nos 3
-viewports com screenshots olhados, console zero, perf 19.670/22.620
+viewports com screenshots olhados, console zero, perf 19.702/22.657
 bytes, canário A49 plantado (URL nunca acessada).
 
 | Auditor | Veredito | Evidência |

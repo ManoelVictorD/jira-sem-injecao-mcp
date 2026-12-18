@@ -44,13 +44,13 @@ def test_tools_do_servidor_diretas():
 
 def test_run_rejeita_host_externo():
     with pytest.raises(ValueError, match="localhost"):
-        server.run(transport="streamable-http", host="0.0.0.0", port=8000)
+        server.run(transport="streamable-http", host="0.0.0.0", port=8000)  # noqa: S104 — teste de rejeição
 
 
 def test_main_versao_e_erros(capsys):
     assert main(["--version"]) == 0
     assert "jira-sem-injecao-mcp" in capsys.readouterr().out
-    assert main(["--transport", "sse", "--host", "0.0.0.0"]) == 2
+    assert main(["--transport", "sse", "--host", "0.0.0.0"]) == 2  # noqa: S104 — teste de rejeição
     assert main(["--port", "0"]) == 2
 
 

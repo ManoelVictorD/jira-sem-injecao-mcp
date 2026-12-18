@@ -23,6 +23,7 @@
   --fonte-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 * { box-sizing: border-box; }
+html { scrollbar-width: thin; }
 body { margin: 0; font-family: var(--fonte); background: var(--fundo); color: var(--texto); line-height: 1.55; }
 .topo { background: linear-gradient(120deg, var(--indigo-950), var(--indigo-600)); color: #fff; }
 .topo-inner { max-width: 1180px; margin: 0 auto; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }

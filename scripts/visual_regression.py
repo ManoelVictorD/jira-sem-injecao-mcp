@@ -70,6 +70,13 @@ def main() -> int:
             for nome, (largura, altura) in VIEWPORTS.items():
                 pagina = navegador.new_page(viewport={"width": largura, "height": altura})
                 pagina.goto(f"http://127.0.0.1:{porta}/", wait_until="networkidle")
+                # Renderização determinística entre Chromium local e CI:
+                # sem barra de rolagem, fontes prontas e validade da base
+                # já preenchida antes da captura.
+                pagina.evaluate("() => document.fonts.ready.then(() => true)")
+                pagina.wait_for_function(
+                    "() => document.getElementById('num-validade').textContent !== '—'", timeout=10000
+                )
                 pagina.wait_for_timeout(700)
                 captura = pagina.screenshot()
                 destino = baselines / f"{nome}.png"
