@@ -27,6 +27,17 @@ O ativo é o **perímetro de leitura** do Jira/Confluence: o agente só pode ler
 - Autenticação de usuário final: servidor local do operador; exposição em rede exige proxy com autenticação (documentado), não é modo suportado direto.
 - Firmware/hardware, app mobile/desktop empacotado: superfície inexistente.
 
+## Cobertura por catálogo (A57–A64)
+
+- **A57 catálogo de ameaças:** superfície = servidor MCP local (stdio; HTTP/SSE só loopback), API Atlassian com credencial do operador, saída para o modelo e demo estática. Linhas aplicáveis na tabela acima (injeção JQL/CQL, allowlist disfarçada, credencial, prompt injection, SSRF, TOCTOU, XSS da demo); escrita no Jira/Confluence = N/A por superfície inexistente. Cobertura absoluta não é declarada; gap nomeado vira correção na mesma passada.
+- **A58 ASVS:** aplicável à fronteira de API/credencial (validação de entrada fechada, escape por contexto, segredo só por ambiente, rate limit, loopback fail-closed); autenticação de usuário final e sessão web = N/A por superfície inexistente (servidor local do operador).
+- **A59 LLM/agente/MCP:** superfície central do projeto — agente entrega só intenção estruturada, servidor monta JQL/CQL, allowlist conferida em código antes da API, saída de terceiros marcada como dado (anti prompt injection), rate limit por tool e tetos de resposta; testes adversariais e de propriedade cobrem o funil.
+- **A60 KEV ∩ inventário:** SBOM SPDX (Syft) no CI + Dependabot, pip-audit e Trivy cobrem o inventário Python/npm da demo; cruzamento diário com o feed KEV é rotina da conta.
+- **A61 SLSA/proveniência:** sem release binária pública (pacote Python a partir do commit, demo via Pages); SBOM como artefato do CI. Proveniência de release = N/A enquanto não houver release.
+- **A62 cloud/K8s/IoT/mobile/desktop:** N/A — servidor local do operador e demo web estática; nenhum contêiner orquestrado, app nativo ou dispositivo embarcado. Exposição em rede só atrás de proxy com autenticação, fora do modo suportado direto.
+- **A63 humano:** operador sob pressão pode colar credencial onde não deve — credencial só por ambiente, nunca em log/auditoria/resposta, demo com dados fictícios rotulados e nenhum pedido de segredo na página; contato em `SECURITY.md` e `security.txt`.
+- **A64 detecção/resposta exercitada:** `INCIDENT-RESPONSE.md`; auditoria com hash de cada consulta, uptime e ZAP agendados, canário A49 plantado em 18/12/2026 com trava; vazamento de allowlist (CVE-2026-152976) é o cenário exercitado número 1, com base do caso sob frescor agendado.
+
 ## Canário A49
 
 Canário de detecção plantado em 18/12/2026: https://2qaoeynapm5bts7wy86sygzcg.canarytokens.com/ — presente também no README, conferido por leitura de arquivo pela trava `canary-trava`; a URL nunca é acessada pela automação. Acesso indica leitura indevida do repositório fora do fluxo esperado e alerta o mantenedor.

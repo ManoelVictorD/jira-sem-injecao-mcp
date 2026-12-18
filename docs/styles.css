@@ -77,6 +77,16 @@ main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 10px; }
 .tickets strong { color: var(--indigo-800); }
 .auditoria li { font-family: var(--fonte-mono); font-size: 0.8rem; color: var(--texto-suave); }
 .vazio { color: var(--texto-suave); font-style: italic; }
+/* Estado carregando (fetch da base do caso): skeleton com largura
+   reservada para a data, sem deslocar os números ao resolver. */
+.carregando-skeleton {
+  display: inline-block; min-width: 11ch;
+  border-radius: 6px; color: var(--texto-suave);
+  background: linear-gradient(100deg, var(--fundo) 40%, #fff 50%, var(--fundo) 60%);
+  background-size: 200% 100%;
+  animation: skeleton-brilho 1.2s ease-in-out infinite;
+}
+@keyframes skeleton-brilho { from { background-position: 120% 0; } to { background-position: -80% 0; } }
 .rodape { max-width: 1180px; margin: 36px auto 0; padding: 20px; color: var(--texto-suave); font-size: 0.9rem; border-top: 1px solid var(--borda); }
 @media (max-width: 900px) {
   .hero, .grade-funil { grid-template-columns: 1fr; }

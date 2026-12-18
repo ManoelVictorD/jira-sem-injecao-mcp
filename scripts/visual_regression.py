@@ -75,7 +75,7 @@ def main() -> int:
                 # já preenchida antes da captura.
                 pagina.evaluate("() => document.fonts.ready.then(() => true)")
                 pagina.wait_for_function(
-                    "() => document.getElementById('num-validade').textContent !== '—'", timeout=10000
+                    "() => !document.getElementById('num-validade').hasAttribute('aria-busy')", timeout=10000
                 )
                 pagina.wait_for_timeout(700)
                 captura = pagina.screenshot()

@@ -57,7 +57,7 @@ function mostrarTickets(itens) {
   if (!itens.length) {
     const vazio = document.createElement("li");
     vazio.className = "vazio";
-    vazio.textContent = "Nenhum ticket demo para esta intenção.";
+    vazio.textContent = "Nenhum ticket demo para esta intenção (estado vazio). Ajuste projeto ou status e passe pelo funil de novo.";
     lista.appendChild(vazio);
     return;
   }
@@ -122,15 +122,26 @@ el("btn-ataque-aspas").addEventListener("click", () => ataque('teste" -- coment�
 el("btn-ataque-curinga").addEventListener("click", () => ataque("*", "DEV"));
 el("btn-ataque-projeto").addEventListener("click", () => ataque("relatório financeiro", "FIN"));
 
+// Estado carregando da base do caso: skeleton + aria-busy no HTML até
+// o fetch resolver; erro troca para "indisponível" sem travar a demo.
+function encerrarCarregando() {
+  for (const id of ["num-validade", "rodape-validade"]) {
+    el(id).classList.remove("carregando-skeleton");
+    el(id).removeAttribute("aria-busy");
+  }
+}
 fetch("data/caso.json")
   .then((r) => r.json())
   .then((caso) => {
+    encerrarCarregando();
     el("num-validade").textContent = caso.validade_ate;
     el("rodape-validade").textContent =
       "base " + caso.versao + " válida até " + caso.validade_ate + " · fonte: " + caso.fonte.data;
   })
   .catch(() => {
+    encerrarCarregando();
     el("num-validade").textContent = "indisponível";
+    el("rodape-validade").textContent = "base indisponível no momento";
   });
 
 passarPeloFunil();
