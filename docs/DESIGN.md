@@ -12,7 +12,7 @@ O produto é um funil: intenção larga entra, consulta estreita e segura sai. A
 | `--indigo-800` | `#26245e` | card do funil, destaques |
 | `--indigo-600` | `#3b38a8` | gradiente do topo |
 | `--ciano-gelo` | `#bfeef5` | texto sobre índigo, logo |
-| `--ciano-500` | `#0e7c96` | rótulos e foco (AA sobre branco) |
+| `--ciano-500` | `#0c6e86` | rótulos e foco (AA sobre branco 5,85:1 e sobre `--fundo` 5,28:1; corrigido 18/12 — `#0e7c96` dava 4,36:1 sobre o fundo, axe serious em navegador real) |
 | `--ciano-400` | `#38c8dd` | acento, botão primário |
 | `--fundo` | `#eef4fb` | fundo da página |
 | `--texto` / `--texto-suave` | `#1c1e3a` / `#454a6e` | texto principal/secundário (AA) |

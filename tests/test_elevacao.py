@@ -69,3 +69,27 @@ def test_sem_residuo_do_modelo():
             texto = caminho.read_text(encoding="utf-8", errors="ignore")
             for termo in proibidos:
                 assert termo not in texto, (caminho, termo)
+
+
+def _luminancia(hexa: str) -> float:
+    canais = [int(hexa[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+    lineares = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in canais]
+    return 0.2126 * lineares[0] + 0.7152 * lineares[1] + 0.0722 * lineares[2]
+
+
+def _contraste(a: str, b: str) -> float:
+    maior, menor = sorted((_luminancia(a), _luminancia(b)), reverse=True)
+    return (maior + 0.05) / (menor + 0.05)
+
+
+def test_contraste_ciano_aa_sobre_fundo_e_superficie():
+    """Regressão 18/12 (AUD-04 cético): axe em navegador real reprovou o
+    .kicker (#0e7c96 sobre --fundo = 4,36:1, serious); o axe em jsdom não
+    mede contraste. Token de rótulo precisa de AA nos dois fundos reais."""
+    import re
+
+    css = (RAIZ / "docs" / "styles.css").read_text(encoding="utf-8")
+    tokens = dict(re.findall(r"(--[\w-]+):\s*(#[0-9a-fA-F]{6})", css))
+    for fundo in ("--fundo", "--superficie"):
+        razao = _contraste(tokens["--ciano-500"], tokens[fundo])
+        assert razao >= 4.5, (fundo, razao)

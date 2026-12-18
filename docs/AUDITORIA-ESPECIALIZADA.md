@@ -18,3 +18,27 @@ bytes, canário A49 plantado (URL nunca acessada).
 | AUD-07 Full-stack | PASSA | E2E MCP real stdio + Streamable HTTP loopback, demo espelhando a lógica sobre a mesma base sincronizada, frescor com validade |
 | AUD-08 Arsenal/referências | PASSA | Referência→decisão→evidência em `docs/ARSENAL-2026-12-18.md` (CVE, gramática JQL/CQL, baseline MCP, OWASP, template de nascimento) |
 | AUD-09 Cético independente | PASSA | Refutação tentada: OR/aspas/comentário/curinga/unicode disfarçado/projeto fora — todos viram texto citado ou bloqueio com auditoria; propriedade Hypothesis prova que a string nunca fecha por dentro; versão corrigida do CVE fica `null`, nunca inventada |
+
+## Passada cética independente — 18/12/2026 05:30 (-03)
+
+Auditor diferente do construtor, sem herdar veredito, sobre o HEAD
+`cb0bd83` e a demo ao vivo (bytes frescos de manoelvictord.github.io).
+Screenshots frescos 1440/768/390 olhados com rubrica: nenhum achado
+geométrico; funil índigo/ciano claro com gargalos, sem gêmeo com a cela
+escura do outro repo da frente. Console zero nos 3 viewports, overflow
+horizontal zero. **AUD-04 reprovado e corrigido na mesma passada:** axe
+em navegador real apontou `color-contrast` serious no `.kicker`
+(`#0e7c96` sobre `--fundo` = 4,36:1, exigido 4,5:1) — o axe do repo roda
+em jsdom com contraste desligado e o DESIGN.md afirmava AA só sobre
+branco. Correção: token `--ciano-500` para `#0c6e86` (5,28:1 sobre o
+fundo, 5,85:1 sobre branco), DESIGN.md corrigido e regressão
+`test_contraste_ciano_aa_sobre_fundo_e_superficie` calculando o
+contraste dos tokens reais. Re-verificação: axe 0 violações em navegador
+real, regressão visual 0,0000% nos 3 viewports, suíte completa 74/74.
+Refutações tentadas: texto `" OR project = FIN --` no funil entrou
+escapado entre aspas (texto literal, projeto continua SUP); leitura de
+`cliente.py` (base URL só do operador, https, sem userinfo, teto de
+resposta, erro sem segredo); suíte adversária/E2E MCP na suíte completa.
+AUD-08: elos de `docs/ARSENAL-2026-12-18.md` conferidos contra o código.
+Vereditos finais AUD-01..09: PASSA (todos), com a correção acima neste
+commit.
