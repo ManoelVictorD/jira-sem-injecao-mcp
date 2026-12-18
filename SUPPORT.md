@@ -1,0 +1,4 @@
+# Suporte — jira-sem-injecao-mcp — Consulta Jira/Confluence que não vaza por injeção
+
+Dúvida de uso: abra uma issue com o template de melhoria/bug.
+Vulnerabilidade: siga o SECURITY.md (relato privado).

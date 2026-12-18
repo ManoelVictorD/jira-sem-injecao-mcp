@@ -82,3 +82,11 @@ Canário de detecção (A49): https://2qaoeynapm5bts7wy86sygzcg.canarytokens.com
 ## Licença
 
 MIT — Manoel Victor Duarte.
+
+## Como usar
+
+```bash
+python3 -m pip install -r requirements.txt  # quando houver
+```
+
+Testes: rode a suíte do repositório antes de qualquer mudança (comando no `package.json`/CI). Contribuição: veja `CONTRIBUTING.md`.
