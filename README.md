@@ -4,6 +4,10 @@ Servidor [MCP](https://modelcontextprotocol.io) local e gratuito que monta **JQL
 
 **Demo:** https://manoelvictord.github.io/jira-sem-injecao-mcp/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## A dor
 
 Em **15/12/2026**, a **CVE-2026-152976** mostrou o **mcp-atlassian (0.22.0–0.24.0)** aceitando **injeção de JQL/CQL que contornava as allowlists** de projetos e espaços: o agente lia ticket e documento fora do permitido (análise de mercado de 16/12/2026, base versionada em `data/caso.json`, válida até 2027-01-17). Allowlist conferida depois de montar a consulta — ou só documentada — não protege nada: a injeção muda a consulta e a conferência lê a consulta já adulterada.
