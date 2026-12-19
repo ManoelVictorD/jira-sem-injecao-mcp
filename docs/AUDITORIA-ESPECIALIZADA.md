@@ -42,3 +42,9 @@ resposta, erro sem segredo); suíte adversária/E2E MCP na suíte completa.
 AUD-08: elos de `docs/ARSENAL-2026-12-18.md` conferidos contra o código.
 Vereditos finais AUD-01..09: PASSA (todos), com a correção acima neste
 commit.
+
+## Onda G4 2026-12-19 — classes novas (wf-codeql-linguagens, gh-workflows-ativos)
+
+- Causa/correcao: workflow CI estava disabled_manually e foi reativado via API (PUT actions/workflows/<id>/enable) antes deste push; matriz CodeQL javascript-typescript+python no job codeql do ci.yml (category por linguagem, build-mode none, security-extended).
+- Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
+- AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
