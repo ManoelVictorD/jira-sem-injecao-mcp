@@ -27,7 +27,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 def test_carga_mil_citacoes_dentro_do_orcamento():
     inicio = time.perf_counter()
     for i in range(2000):
-        citar_jql(f"texto livre numero {i} com \"aspas\" e *curinga*")
+        citar_jql(f'texto livre numero {i} com "aspas" e *curinga*')
         citar_cql(f"pagina {i} OR space = FIN")
     assert time.perf_counter() - inicio < 5.0
 
@@ -122,7 +122,7 @@ def test_aceitacao_texto_livre_continua_texto():
 
 
 def test_exploratorio_charter_semente_fixa_invariante():
-    rng = random.Random(20261223)
+    rng = random.Random(20261223)  # noqa: S311 - semente fixa de teste, nao e criptografia
     alfabeto = 'abcXYZ 012"\\*?OR=<>-\n\t'
     for _ in range(500):
         texto = "".join(rng.choice(alfabeto) for _ in range(rng.randint(0, 60)))
@@ -139,18 +139,29 @@ def test_usabilidade_demo_rotulos_e_estado():
 
 def test_esp16_forced_colors_e_esp20_runbook():
     css = (RAIZ / "docs/a11y-elevacao.css").read_text(encoding="utf-8")
-    bloco = css[css.index("@media (forced-colors: active)"):]
+    bloco = css[css.index("@media (forced-colors: active)") :]
     assert len(bloco) > 700
-    for trecho in ("background: Canvas", "color: CanvasText",
-                   "color: LinkText", "background: ButtonFace",
-                   "color: GrayText", "outline: 3px solid Highlight",
-                   "forced-color-adjust: auto"):
+    for trecho in (
+        "background: Canvas",
+        "color: CanvasText",
+        "color: LinkText",
+        "background: ButtonFace",
+        "color: GrayText",
+        "outline: 3px solid Highlight",
+        "forced-color-adjust: auto",
+    ):
         assert trecho in bloco, trecho
     assert "forced-color-adjust: none" not in css
     rb = (RAIZ / "RUNBOOK.md").read_text(encoding="utf-8")
-    for secao in ("## Escopo", "## Subida local", "## Publicação",
-                  "## Saúde e verificação", "## Incidente", "## Rollback",
-                  "## Contatos e papéis"):
+    for secao in (
+        "## Escopo",
+        "## Subida local",
+        "## Publicação",
+        "## Saúde e verificação",
+        "## Incidente",
+        "## Rollback",
+        "## Contatos e papéis",
+    ):
         assert secao in rb
     assert "\u2014" not in rb
     assert "canarytoken" not in rb.lower()
