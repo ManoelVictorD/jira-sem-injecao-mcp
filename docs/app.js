@@ -64,7 +64,7 @@ function mostrarTickets(itens) {
   for (const t of itens) {
     const item = document.createElement("li");
     const chave = document.createElement("strong");
-    chave.textContent = t.chave + " · " + t.status + " — ";
+    chave.textContent = t.chave + " · " + t.status + ", ";
     item.appendChild(chave);
     item.appendChild(document.createTextNode(t.resumo));
     lista.appendChild(item);
@@ -83,10 +83,10 @@ function passarPeloFunil() {
   if (!PROJETOS_PERMITIDOS.includes(projeto)) {
     veredito.textContent = "BLOQUEADO pela allowlist";
     veredito.className = "veredito bloqueado";
-    consulta.textContent = "— nenhuma consulta montada —";
+    consulta.textContent = "- nenhuma consulta montada -";
     resultado.textContent =
       "Projeto " + projeto + " fora da allowlist (SUP, DEV, OPS). O bloqueio acontece sobre a intenção, " +
-      "antes de montar qualquer JQL e antes de chamar a API — é exatamente o vazamento da CVE-2026-152976 fechado.";
+      "antes de montar qualquer JQL e antes de chamar a API, é exatamente o vazamento da CVE-2026-152976 fechado.";
     mostrarTickets([]);
     registrarAuditoria("bloqueado", "projeto fora da allowlist: " + projeto);
     return;

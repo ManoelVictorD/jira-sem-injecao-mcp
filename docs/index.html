@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>jira-sem-injecao-mcp — O funil que não deixa a consulta vazar</title>
+<title>jira-sem-injecao-mcp: O funil que não deixa a consulta vazar</title>
 <meta name="description" content="Servidor MCP que monta JQL/CQL ele mesmo, com escape por contexto e allowlist em código. CVE-2026-152976 (mcp-atlassian, 15/12/2026): injeção contornava allowlists de projetos e espaços. Teste a intenção virando consulta segura.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
 <link rel="stylesheet" href="styles.css">
 <script src="frame-buster.js"></script>
 <link rel="stylesheet" href="a11y-elevacao.css">
-<meta property="og:title" content="jira-sem-injecao-mcp — Consulta Jira/Confluence que não vaza por injeção">
-<meta property="og:description" content="jira-sem-injecao-mcp — Consulta Jira/Confluence que não vaza por injeção">
+<meta property="og:title" content="jira-sem-injecao-mcp: Consulta Jira/Confluence que não vaza por injeção">
+<meta property="og:description" content="jira-sem-injecao-mcp: Consulta Jira/Confluence que não vaza por injeção">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="a11y-elevacao.css">
@@ -37,7 +37,7 @@
     <div class="hero-texto">
       <p class="kicker">Servidor MCP · Python · Jira + Confluence</p>
       <h2>Seu agente monta JQL com texto do usuário?</h2>
-      <p class="hero-desc">Em <strong>15/12/2026</strong>, a <strong>CVE-2026-152976</strong> mostrou o mcp-atlassian (0.22.0–0.24.0) aceitando <strong>injeção de JQL/CQL que contornava as allowlists</strong> de projetos e espaços: o agente lia ticket e documento fora do permitido. Aqui o agente entrega só <strong>intenção estruturada</strong> — quem monta a consulta é o servidor, com escape por contexto e allowlist conferida em código <strong>antes</strong> da API.</p>
+      <p class="hero-desc">Em <strong>15/12/2026</strong>, a <strong>CVE-2026-152976</strong> mostrou o mcp-atlassian (0.22.0 a 0.24.0) aceitando <strong>injeção de JQL/CQL que contornava as allowlists</strong> de projetos e espaços: o agente lia ticket e documento fora do permitido. Aqui o agente entrega só <strong>intenção estruturada</strong>, quem monta a consulta é o servidor, com escape por contexto e allowlist conferida em código <strong>antes</strong> da API.</p>
       <dl class="numeros">
         <div><dt>CVE do caso</dt><dd>2026-152976</dd></div>
         <div><dt>divulgação</dt><dd>15/12/2026</dd></div>
@@ -58,15 +58,15 @@
 
   <section class="secao" id="funil">
     <h2>Teste o funil</h2>
-    <p class="secao-desc">Monte a intenção ou dispare um ataque pronto. A JQL gerada, o veredito da allowlist e a auditoria aparecem na hora — a mesma lógica do servidor, rodando no seu navegador, com dados fictícios rotulados.</p>
+    <p class="secao-desc">Monte a intenção ou dispare um ataque pronto. A JQL gerada, o veredito da allowlist e a auditoria aparecem na hora, a mesma lógica do servidor, rodando no seu navegador, com dados fictícios rotulados.</p>
     <div class="grade-funil">
       <form class="painel" id="form-intencao" method="post">
         <label>Projeto (allowlist demo: SUP, DEV, OPS)
           <select id="campo-projeto" name="projeto">
-            <option value="SUP" selected>SUP — Suporte</option>
-            <option value="DEV">DEV — Desenvolvimento</option>
-            <option value="OPS">OPS — Operações</option>
-            <option value="FIN">FIN — Financeiro (fora da allowlist)</option>
+            <option value="SUP" selected>SUP, Suporte</option>
+            <option value="DEV">DEV, Desenvolvimento</option>
+            <option value="OPS">OPS, Operações</option>
+            <option value="FIN">FIN, Financeiro (fora da allowlist)</option>
           </select>
         </label>
         <label>Status
@@ -104,7 +104,7 @@
           <span class="veredito" id="veredito">aguardando intenção</span>
         </div>
         <p class="rotulo-saida">JQL gerada pelo servidor</p>
-        <pre class="consulta" id="consulta">—</pre>
+        <pre class="consulta" id="consulta">-</pre>
         <p class="rotulo-saida">Leitura</p>
         <p class="leitura" id="resultado">Preencha a intenção e passe pelo funil, ou dispare um ataque pronto para ver o bloqueio.</p>
         <p class="rotulo-saida">Tickets demo encontrados</p>
