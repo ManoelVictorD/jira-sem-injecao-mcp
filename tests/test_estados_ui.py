@@ -138,3 +138,12 @@ def test_estados_carregando_vazio_erro_da_demo():
     )
     assert resultado.returncode == 0, resultado.stderr
     assert "estados carregando/vazio/erro OK" in resultado.stdout
+
+
+def test_numeros_sem_nowrap_para_nao_deslocar_o_hero():
+    """Regressão CLS 26/12/2026: .numeros dd com white-space: nowrap fazia
+    o skeleton "carregando base…" forçar a coluna do hero além da tela em
+    1024px; ao resolver o fetch, tudo encolhia (CLS 0,136 > 0,1)."""
+    css = (RAIZ / "docs" / "styles.css").read_text(encoding="utf-8")
+    regra = css.split(".numeros dd {", 1)[1].split("}", 1)[0]
+    assert "white-space" not in regra.split("*/", 1)[-1]
