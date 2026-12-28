@@ -54,18 +54,13 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `b11b9fe32ffa0738b32
 
 ## A187 em 28/12/2026: ESP-08 a ESP-14
 
-Passada diária sobre o servidor MCP local de consulta Jira e Confluence por intenção estruturada, base lida antes da aplicação e
-HEAD remoto conferido antes do push. ESP-08 N/A nomeado: nenhum Electron
-real neste repo, dependência nem empacotamento de desktop, molde em
-documentação não é superfície. ESP-09 N/A nomeado: nenhum firmware nem
-dispositivo neste repo, nenhuma interface de rede ou depuração de
-dispositivo para desativar. ESP-10 PASSA: SIGTERM e SIGINT no transporte stdio convertidos em interrupção graciosa com prazo declarado, provados no teste de lista de verificação; SSE e HTTP em loopback seguem a drenagem do servidor do SDK. ESP-11 N/A nomeado: busca no código
-não achou redirecionamento controlado por parâmetro ou entrada; o único
-destino de navegação programática, quando existe, é a própria página no
-frame-buster, sem destino externo vindo de entrada. ESP-12 PASSA:
-docs/BUILD-CONFIG.md novo, amarrado aos 15 workflows reais e
-às ferramentas neles presentes, com achados triados. ESP-13 PASSA:
-encarregado pelo tratamento indicado no PRIVACY.md a partir do fluxo
-real, pelo canal já existente no projeto. ESP-14 PASSA: teste novo
-baseado em lista de verificação sobre escape do texto livre e encerramento do transporte stdio, com lista e cobertura
-declaradas no próprio teste e rodando na suíte do repo.
+Servidor MCP local é processo de longa duração, e o ESP-10 entrou no
+transporte stdio: SIGTERM e SIGINT viram interrupção graciosa com prazo
+de drenagem declarado, enquanto SSE e HTTP em loopback seguem a
+drenagem do servidor do SDK. ESP-08 N/A, nenhum Electron. ESP-09 N/A,
+nenhum firmware. ESP-11 N/A, nenhuma tool aceita URL nem destino de
+redirecionamento vindo da intenção. Também entraram
+docs/BUILD-CONFIG.md amarrado aos workflows reais (ESP-12), encarregado
+no PRIVACY.md a partir da auditoria por hash sem texto livre (ESP-13) e
+teste de lista de verificação do escape com o handler de sinais
+(ESP-14).
