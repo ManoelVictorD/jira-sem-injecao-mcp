@@ -8,6 +8,8 @@ Nenhuma tool aceita JQL/CQL pronta, comando ou URL para acessar.
 
 from __future__ import annotations
 
+import signal
+
 from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 from pydantic import ValidationError
@@ -206,6 +208,29 @@ SEGURANCA_TRANSPORTE_HTTP = TransportSecuritySettings(
 )
 
 
+PRAZO_DRENAGEM_S = 10
+
+
+def instalar_encerramento_gracioso(prazo_s: int = PRAZO_DRENAGEM_S, registrar=signal.signal) -> None:
+    """ESP-10 (A187, 28/12/2026): SIGTERM e SIGINT no stdio viram interrupção.
+
+    Referência: Kubernetes, Termination of Pods. Sem handler, o SIGTERM
+    mata o processo no meio de uma chamada; convertendo em
+    KeyboardInterrupt, o transporte stdio fecha pelo caminho normal e a
+    chamada em andamento termina ou aborta de forma limpa dentro do
+    prazo de drenagem declarado. SSE e HTTP em loopback não usam este
+    handler: neles quem drena conexões é o servidor HTTP do SDK.
+    """
+    if isinstance(prazo_s, bool) or not isinstance(prazo_s, int) or not 1 <= prazo_s <= 120:
+        raise ValueError("prazo de drenagem fora da faixa 1 a 120 segundos")
+
+    def _encerrar(sinal, quadro):
+        raise KeyboardInterrupt(f"sinal {sinal} recebido, encerrando com drenagem de até {prazo_s}s")
+
+    registrar(signal.SIGTERM, _encerrar)
+    registrar(signal.SIGINT, _encerrar)
+
+
 def run(transport: str = "stdio", host: str = "127.0.0.1", port: int = 8000) -> None:
     # Fail-closed: credencial Atlassian real sem allowlist explícita não
     # sobe em nenhum transporte (allowlist demo só sem credencial).
@@ -214,7 +239,11 @@ def run(transport: str = "stdio", host: str = "127.0.0.1", port: int = 8000) -> 
     if transport != "stdio" and host not in HOSTS_LOOPBACK:
         raise ValueError("transporte HTTP/SSE só escuta em localhost; exposição exige proxy com autenticação")
     if transport == "stdio":
-        mcp.run(transport="stdio")
+        instalar_encerramento_gracioso()
+        try:
+            mcp.run(transport="stdio")
+        except KeyboardInterrupt:
+            return
     elif transport == "sse":
         mcp.run(transport="sse", host=host, port=port, transport_security=SEGURANCA_TRANSPORTE_HTTP)
     else:
