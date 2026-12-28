@@ -105,3 +105,32 @@ Objetivo mensurável: nenhuma consulta montada fora da allowlist e nenhum texto 
 | responsável pelo Jira | mantém projeto e espaço fora do alcance do agente | allowlist imposta em código antes da API | suposição testável: projeto fora da lista nem monta consulta |
 | mantenedor | investiga tentativa sem ler segredo nem texto livre | auditoria com veredito e hash | suposição testável: o registro não contém credencial |
 | time que adota | testa sem credencial antes de ligar no Jira real | modo demo rotulado e sem rede | suposição testável: demo não chama a API |
+
+## ESP-01 Produto: teste de porta falsa e sensibilidade de preço de Van Westendorp (passada de 28/12/2026)
+
+Registro de produto sem número inventado: hipótese aparece como hipótese, sem exposição feita, sem amostra coletada e sem demanda, clique ou preço afirmado como fato. As duas práticas desta passada completam as nove do catálogo ESP-01 neste repo.
+
+### Teste de porta falsa
+
+Candidata ainda sem demanda provada: modo de auditoria que lista as consultas JQL e CQL montadas a partir da intenção, com a allowlist conferida antes da chamada. Ponto de entrada real na página da demonstração, junto ao exemplo de intenção estruturada que vira consulta montada pelo servidor, sugerindo disponibilidade sem cobrar por algo inexistente. Fonte: Testing Business Ideas, seção 2.5 Fake Door.
+
+- Hipótese declarada antes da exposição: quem avalia o servidor depois da CVE-2026-152976 quer ver a trilha da montagem antes de ligar o agente ao Jira e ao Confluence reais.
+- Limiar de decisão definido antes da exposição: construir só se, na janela registrada, os pedidos de aviso forem a maioria dos cliques e houver pedido de pelo menos 2 perfis distintos, como segurança e plataforma; expostos, cliques e pedidos anotados antes de decidir.
+- Clique leva a aviso honesto de que ainda não existe, com pedido de aviso opcional, sem cobrança e sem coleta além do pedido.
+- Registro do resultado: hipótese, limiar, expostos, cliques e pedidos anotados nesta seção ao fim da janela; sem exposição feita até 28/12/2026, nenhum número é afirmado e a decisão fica pendente da janela.
+- Retirada do artefato: a porta sai do ar ao fim da janela do teste, construída ou não a candidata, sem manter promessa no lugar onde a necessidade aparece.
+
+### Sensibilidade de preço de Van Westendorp
+
+Decisão de preço ainda sem faixa provada. Conceito precificado declarado antes da coleta: suporte e atualização do servidor MCP com escape por contexto e allowlist imposta em código, incluindo revisão quando o Jira ou o Confluence mudar a sintaxe. Unidade de cobrança declarada: reais por mês, por instância do servidor. Perfil e tamanho da amostra: time de plataforma ou segurança que expõe Jira e Confluence para agente de IA Aplicada; amostra alvo declarada como estimativa de coleta: 20 respondentes desse perfil, sem amostra coletada até 28/12/2026. Fonte: CRAN, pacote pricesensitivitymeter, Van Westendorp Price Sensitivity Meter Analysis.
+
+Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
+1. Barato demais a ponto de duvidar da qualidade: abaixo de que valor mensal por instância você duvidaria que a allowlist é mesmo conferida sobre a intenção, antes da montagem?
+2. Barato: a partir de que valor o suporte pareceria barato diante de um ticket fora da allowlist lido pelo agente?
+3. Caro: a partir de que valor ele começaria a parecer caro, mas ainda cogitável para manter a consulta montada pelo servidor?
+4. Caro demais para considerar: acima de que valor você nem cogitaria pagar e voltaria a deixar o agente entregar a consulta pronta?
+
+- Respostas fora da ordem crescente entre as quatro perguntas são contadas como inválidas, registradas com a contagem e excluídas das curvas por critério declarado antes da coleta, sem correção silenciosa do valor respondido.
+- Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
+- Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
+- Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 28/12/2026, nenhuma faixa é afirmada.
