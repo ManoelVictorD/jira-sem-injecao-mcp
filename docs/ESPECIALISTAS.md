@@ -64,3 +64,31 @@ docs/BUILD-CONFIG.md amarrado aos workflows reais (ESP-12), encarregado
 no PRIVACY.md a partir da auditoria por hash sem texto livre (ESP-13) e
 teste de lista de verificação do escape com o handler de sinais
 (ESP-14).
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+Vereditos, um por prática:
+
+- ESP-15, N/A: a página de demonstração não tem img, picture nem
+  fundo raster de conteúdo, confirmado por busca; o funil é vetor e
+  texto, e a captura da interface fica no README. Sem imagem de
+  conteúdo, srcset e sizes ficam sem superfície.
+- ESP-16, PASSA: título único e descritivo já presente, nomeando o
+  funil que não deixa a consulta vazar.
+- ESP-17, PASSA: as três recusas esperadas do fuzz e o arquivo
+  ilegível do check-links, antes engolidos, agora declaram no lugar
+  por que a recusa é o resultado certo.
+- ESP-18, PASSA: .env.example novo documentando JIRA_BASE_URL,
+  CONFLUENCE_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN,
+  JIRA_PROJETOS_PERMITIDOS, CONFLUENCE_ESPACOS_PERMITIDOS,
+  CONSULTA_AUDITORIA_ARQUIVO, PYTHONPATH, CHROMIUM_EXECUTABLE e CI,
+  nenhum valor real; .gitignore barrando .env e variantes, exceção
+  só para o exemplo.
+- ESP-19, PASSA conferido: ci.yml com dependency review restrito a
+  pull_request, fail-on-severity high e action por SHA completo.
+- ESP-20, PASSA: critério de chamado próprio no docs/SLO.md, amarrado
+  a consulta que alcança projeto fora da lista permitida.
+- ESP-21, N/A: este servidor não treina nem serve modelo; quem chama
+  é um agente externo e a consulta passa por allowlist e sanitização
+  determinísticas. Sem dado de treino e sem inferência própria, não
+  há esquema de modelo a validar aqui.

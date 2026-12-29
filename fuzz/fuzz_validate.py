@@ -33,15 +33,21 @@ def _exercitar(dados: bytes) -> None:
         citada = citar_jql(texto)
         assert citada.startswith('"') and citada.endswith('"')
     except TextoInseguroError:
+        # ESP-17: texto inseguro recusado é o resultado esperado do fuzz;
+        # exceção fora desta lista continua derrubando o alvo.
         pass
     try:
         conferir_projetos([texto[:30] or "SUP"])
     except AllowlistError:
+        # ESP-17: projeto fora da allowlist recusado é o resultado esperado do fuzz;
+        # exceção fora desta lista continua derrubando o alvo.
         pass
     try:
         jql = montar_jql(IntencaoJql(projetos=["SUP"], texto=texto))
         assert jql.startswith('project IN ("SUP")')
     except (AllowlistError, TextoInseguroError, ValueError):
+        # ESP-17: recusa nomeada é o resultado esperado do fuzz;
+        # exceção fora desta lista continua derrubando o alvo.
         pass
 
 

@@ -135,6 +135,9 @@ def ids_renderizados(raiz: Path, cache: dict) -> set:
                 try:
                     texto = (Path(dirpath) / nome).read_text(encoding="utf-8", errors="ignore")
                 except OSError:
+                    # ESP-17: arquivo ilegível é pulado de propósito; os
+                    # demais arquivos seguem verificados e o link interno
+                    # morto continua reprovando pelos outros caminhos.
                     continue
                 achados |= {a.lower() for a in RE_ID.findall(texto)}
                 achados |= {a.lower() for a in re.findall(r"""\bid\s*:\s*["']([^"']+)["']""", texto)}
