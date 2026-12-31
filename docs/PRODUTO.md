@@ -155,3 +155,26 @@ Tarefa de escolha repetida: em cada tarefa, escolher entre três perfis completo
 - Simulação de preferência só dentro dos níveis testados, nunca extrapolada para nível, preço ou combinação fora da tarefa, e nunca lida como receita ou venda provada.
 - Decisão final cruzada com o custo de entregar cada nível escolhido e com teste real de compra ou uso antes de qualquer perfil virar oferta, plano ou preço público.
 - Registro do resultado: NÃO executado e sem coleta até 30/12/2026. Quando rodar, atributos, níveis, proibições, tarefas, perfil, tamanho da amostra, utilidades parciais, importâncias relativas, simulações dentro dos níveis testados e decisão tomada serão anotados nesta seção; até lá nenhuma utilidade, importância ou preferência é afirmada.
+
+## ESP-01 Produto: priorização MoSCoW por prazo fixo (passada de 31/12/2026)
+
+Prazo que manda nesta classificação: a janela fechada é a entrega declarada da próxima versão do servidor MCP, com data travada para a equipe que liga agente ao Jira e ao Confluence poder adotar a trava antes de ampliar o uso do agente nas próprias credenciais. A data é o marco declarado do produto, não promessa a cliente nomeado, e nenhum requisito abaixo inventa usuário, demanda, métrica ou preço. Fonte: Agile Business Consortium, What is MoSCoW Prioritization.
+
+Must Have, só o que sem ele a entrega perde o sentido ou fica ilegal, insegura ou inviável, somando no máximo sessenta por cento do esforço da janela:
+- intenção estruturada virando JQL e CQL montadas no servidor, sem campo para o agente entregar consulta pronta, porque se o agente monta a consulta, a injeção volta e o servidor perde a razão de existir.
+- allowlist de projetos e espaços em código, com recusa antes da chamada à API, porque sem trava de alcance, credencial ampla vira vazamento esperando instrução maliciosa.
+- escape por contexto em cada valor interpolado, coberto por teste, porque um único valor sem escape reabre o buraco que a montagem estruturada fechou.
+
+Should Have, importante e esperado, mas a entrega ainda se sustenta sem ele se a janela apertar:
+- modo de auditoria listando cada consulta montada e cada recusa, porque dá prova para a equipe revisar, sem bloquear a consulta segura.
+- configuração guiada da allowlist na instalação local, porque reduz erro de quem instala, embora o arquivo de configuração já funcione.
+
+Could Have, desejável e primeiro a sair, reservado em torno de vinte por cento do esforço como contingência da janela:
+- relatório de recusas para revisão periódica da equipe, porque ajuda a enxergar tentativa repetida, entra com a sobra.
+- exemplos de intenção para os casos mais pedidos de Jira e Confluence, porque acelera adoção, não altera a trava.
+
+Won't Have this time, fora desta entrega com exclusão registrada para não voltar de forma informal:
+- hospedagem que retenha credencial ou conteúdo do Jira do cliente: exclusão registrada: guardar credencial alheia criaria o risco que o produto promete evitar.
+- escrita em issue ou página nesta versão: exclusão registrada: leitura travada primeiro; escrita pede outra análise de alcance.
+
+Se a data travar, relatório e exemplos cedem; montagem no servidor, allowlist e escape não cedem, porque sem eles não há entrega segura. Mudar item de categoria exige registro nesta seção, nunca combinação informal fora dela.
