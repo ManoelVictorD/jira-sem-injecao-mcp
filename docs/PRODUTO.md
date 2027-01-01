@@ -178,3 +178,21 @@ Won't Have this time, fora desta entrega com exclusão registrada para não volt
 - escrita em issue ou página nesta versão: exclusão registrada: leitura travada primeiro; escrita pede outra análise de alcance.
 
 Se a data travar, relatório e exemplos cedem; montagem no servidor, allowlist e escape não cedem, porque sem eles não há entrega segura. Mudar item de categoria exige registro nesta seção, nunca combinação informal fora dela.
+
+## ESP-01 Produto: pontuação RICE e OKR (passada de 01/01/2027)
+
+Pontuação RICE das iniciativas reais deste produto, na fórmula Reach vezes Impact vezes Confidence dividido por Effort. Reach é alcance estimado por trimestre, Impact segue a escala de 0,25 a 3, Confidence é percentual de confiança na estimativa e Effort é semanas-pessoa. Todos os números são estimativa de planejamento declarada para ordenar o trabalho, nunca métrica de usuário coletada, porque nenhuma telemetria de uso existe hoje neste produto. Fonte do método: Intercom, RICE scoring model.
+
+| Iniciativa | Reach | Impact | Confidence | Effort | RICE | Leitura |
+|---|---|---|---|---|---|---|
+| modo de auditoria listando cada consulta montada e cada recusa | 500 | 3 | 90% | 2 | 675 | equipe que liga agente ao Jira precisa provar o que foi lido e o que foi barrado |
+| exemplos de intenção para os casos mais pedidos de Jira e Confluence | 600 | 1 | 90% | 1 | 540 | exemplo bom acelera adoção sem afrouxar a trava |
+| configuração guiada da allowlist na instalação local | 450 | 2 | 80% | 2 | 360 | erro de allowlist na instalação é a porta mais provável de exposição |
+| relatório de recusas para revisão periódica da equipe | 300 | 1 | 90% | 1 | 270 | tentativa repetida de injeção só aparece quando alguém soma as recusas |
+| suporte a campos personalizados na intenção estruturada | 350 | 2 | 50% | 4 | 87,5 | campo personalizado é onde a montagem estruturada mais pode escorregar |
+
+Ordenação resultante: 1º modo de auditoria listando cada consulta montada e cada recusa (675); 2º exemplos de intenção para os casos mais pedidos de Jira e Confluence (540); 3º configuração guiada da allowlist na instalação local (360); 4º relatório de recusas para revisão periódica da equipe (270); 5º suporte a campos personalizados na intenção estruturada (87,5). Limiar de corte deste ciclo: RICE de pelo menos 315; acima dele a iniciativa entra na fila do ciclo, abaixo espera a próxima rodada de pontuação, sem entrar por entusiasmo informal. Recalcular qualquer número pede registro nesta seção com motivo, para a ordenação não mudar em silêncio.
+
+OKR do ciclo. Objetivo: Agente ligado ao Jira e ao Confluence sem conseguir ler fora da allowlist, com prova de cada consulta e de cada recusa.
+Resultados-chave: (1) linha de base hoje, montagem estruturada, allowlist e escape entregues, sem modo de auditoria; meta, auditoria listando consulta montada e recusa sem vazar segredo nem texto livre, coberta por teste. (2) linha de base hoje, nenhuma escrita em issue ou página, por exclusão registrada; meta, manter zero rotas de escrita e zero retenção de credencial do cliente em toda entrega do ciclo. (3) linha de base hoje, zero iniciativas acima do corte RICE entregues; meta, as duas primeiras da ordenação entregues com CI verde e suíte de injeção ampliada a cada padrão novo conhecido.
+Resultado-chave de segurança se mede em recusa provada e superfície que continua fechada, não em número de equipes adotantes sem coleta.
